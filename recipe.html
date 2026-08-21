@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+             Recipe Book
+            </a>
+        </div>
+   </nav>
+   <!-- Recipe Details -->
+    <div class="container py-5">
+        <div id="recipeDetails">
+            <div class="text-center">
+                <h3>
+                    Loading recipe...
+                </h3>
+            </div>
+        </div>
+   </div>
+</body>
+ <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+        console.log("Recipe ID:", id);
+       fetch(`https://dummyjson.com/recipes/${id}`)
+            .then(response => response.json())
+            .then(recipe => {
+                document.getElementById("recipeDetails").innerHTML = `
+                    <div class="row">
+                        <!-- Recipe Image -->
+                       <div class="col-md-6 mb-4">
+                            <img 
+                                src="${recipe.image}"
+                                class="img-fluid rounded shadow"
+                                alt="${recipe.name}"
+                            >
+                        </div>
+                       <!-- Recipe Information -->
+                       <div class="col-md-6">
+                            <!-- Recipe Name -->
+                           <h1 class="fw-bold mb-3">
+                                ${recipe.name}
+                           </h1>
+                         
+                            <hr>
+                           <!-- Ingredients -->
+                           <h3 class="fw-bold">
+                                Ingredients
+                            </h3>
+                            <ul>
+                                ${recipe.ingredients.map(item => `
+                                    <li class="mb-2">
+                                        ${item}
+                                    </li>
+                                `).join("")}
+                            </ul>
+                            <!-- Instructions -->
+                            <h3 class="fw-bold mt-4">
+                                Instructions
+                           </h3>
+                           <ol>
+                                ${recipe.instructions.map(step => `
+                                    <li class="mb-3">
+                                        ${step}
+                                    </li>
+                                `).join("")}
+                            </ol>
+                          </div>
+                    </div>
+                `;
+           })
+            .catch(error => {
+                console.log(error);
+               document.getElementById("recipeDetails").innerHTML = `
+                    <div class="alert alert-danger text-center">
+                        Unable to load recipe details.
+                    </div>
+                `;
+            });
+    </script>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+   <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+             Recipe Book
+            </a>
+       </div>
+    </nav>
+    <div class="container py-5">
+              <div class="text-center mb-5">
+            <h1 class="fw-bold">
+                Recipe Book
+            </h1>
+           <p class="text-muted">
+                Discover delicious recipes
+            </p>
+        </div>
+        <div class="row" id="recipeContainer">
+        </div>
+    </div>
+</body>
+<script>
+       fetch("https://dummyjson.com/recipes")
+           .then(response => response.json())
+           .then(data => {
+                let recipes = data.recipes;
+                let html = "";
+                recipes.slice(0, 2).forEach(recipe => {
+                    html += `
+                    <div class="col-lg-6 col-md-6 mb-5">
+                        <div class="card h-100 shadow">
+                            <!-- Recipe Image -->
+                           <img 
+                                class="card-img-top"
+                                src="${recipe.image}"
+                                alt="${recipe.name}"
+                                style="height:300px; object-fit:cover;"
+                            >
+                            <!-- Recipe Details -->
+                            <div class="card-body p-4">
+                               <div class="text-center">
+                                    <!-- Recipe Name -->
+                                    <h5 class="fw-bold">
+                                        ${recipe.name}
+                                    </h5>
+                                   
+                                   <!-- Cuisine -->
+                                   <p class="text-muted">
+                                        ${recipe.cuisine}
+                                    </p>
+                               </div>
+                           </div>
+                           <!-- Read More Button -->
+                           <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                               <div class="text-center">
+                                   <button
+                                        class="btn btn-outline-dark"
+                                        onclick="readMore(${recipe.id})">
+                                        Read More
+                                   </button>
+                                </div>
+                            </div>
+                       </div>
+                    </div>
+                    `;
+
+                });
+               document.getElementById("recipeContainer").innerHTML = html;
+            })
+            .catch(error => {
+                console.log(error);
+                document.getElementById("recipeContainer").innerHTML = `
+                   <div class="alert alert-danger text-center">
+                        Unable to load recipes.
+                    </div>
+                `;
+
+            });
+        function readMore(id) {
+           window.location.href = `recipe.html?id=${id}`;
+        }
+
+
+    </script>
+</html>
